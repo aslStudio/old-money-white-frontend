@@ -1,0 +1,45 @@
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--mut);
+  cursor: pointer;
+  user-select: none;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  i {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border: 1px solid var(--acc);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      background: var(--acc);
+      transform: scale(0);
+      transition: transform 0.35s $ease;
+    }
+  }
+
+  input:checked + i::after {
+    transform: scale(1);
+  }
+
+  input:focus-visible + i {
+    outline: 1px solid var(--acc);
+    outline-offset: 3px;
+  }
+}
+
+.invalid i {
+  border-color: #c27a5a;
+}

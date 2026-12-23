@@ -1,0 +1,109 @@
+.section {
+  padding: 130px 0;
+  background: var(--bg2);
+
+  @include mobile {
+    padding: 70px 0;
+  }
+}
+
+.inner {
+  @include container;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.item {
+  position: relative;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: background 0.5s;
+
+  & + & {
+    border-left: 1px solid var(--line);
+  }
+
+  h3 {
+    @include serif(34px);
+    margin-top: 6px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--mut);
+  }
+
+  small {
+    margin-top: auto;
+    @include cap(11px, 0.18em, 600);
+    color: var(--acc);
+  }
+
+  @include hover {
+    background: var(--card);
+
+    .icon {
+      background: var(--acc);
+      color: var(--bi);
+      transform: rotate(-12deg);
+    }
+  }
+
+  @include mobile {
+    padding: 24px 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+
+    & + & {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    h3 {
+      font-size: 24px;
+      margin: 0;
+    }
+
+    p {
+      display: none;
+    }
+
+    small {
+      margin: 0 0 0 auto;
+      font-size: 9px;
+    }
+  }
+}
+
+.icon {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--acc);
+  display: grid;
+  place-items: center;
+  color: var(--acc);
+  transition:
+    background 0.5s,
+    color 0.5s,
+    transform 0.6s $ease;
+
+  @include mobile {
+    width: 46px;
+    height: 46px;
+  }
+}

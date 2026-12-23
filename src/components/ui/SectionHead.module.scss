@@ -1,0 +1,56 @@
+.head {
+  text-align: center;
+  margin-bottom: 64px;
+
+  @include mobile {
+    margin-bottom: 36px;
+  }
+}
+
+.cap {
+  @include cap;
+  color: var(--acc);
+}
+
+.title {
+  @include serif(64px);
+  margin-top: 16px;
+
+  em {
+    font-weight: 400;
+    color: var(--acc);
+  }
+
+  @include mobile {
+    font-size: 38px;
+  }
+}
+
+.text {
+  max-width: 520px;
+  margin: 20px auto 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--mut);
+
+  @include mobile {
+    font-size: 14px;
+  }
+}
+
+.left {
+  text-align: left;
+  margin-bottom: 0;
+
+  .text {
+    margin-inline: 0;
+  }
+}
+
+.compact {
+  margin-bottom: 30px;
+
+  @include mobile {
+    margin-bottom: 20px;
+  }
+}

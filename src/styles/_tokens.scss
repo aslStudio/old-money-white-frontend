@@ -1,0 +1,83 @@
+// Дизайн-токены «Old money 3 · без арок».
+// Файл подключается в каждый модуль автоматически (vite additionalData) —
+// здесь только переменные и миксины, без вывода CSS.
+
+$serif: 'Cormorant Garamond', 'Times New Roman', serif;
+$sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+
+$ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+$ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+
+$bp-mobile: 900px;
+$container: 1440px;
+$gutter: clamp(16px, 4.45vw, 64px);
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$bp-mobile + 1px}) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin cap($size: 11px, $ls: 0.28em, $weight: 500) {
+  font-family: $sans;
+  font-size: $size;
+  letter-spacing: $ls;
+  text-transform: uppercase;
+  font-weight: $weight;
+}
+
+@mixin serif($size, $weight: 500, $lh: 1.02) {
+  font-family: $serif;
+  font-weight: $weight;
+  font-size: $size;
+  line-height: $lh;
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $container;
+  margin-inline: auto;
+  padding-inline: $gutter;
+}
+
+// Тонкая светлая рамка поверх фотографии
+@mixin inner-frame($inset: 14px, $color: rgba(242, 235, 224, 0.5)) {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: $inset;
+    border: 1px solid $color;
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
+@mixin diamond($size: 7px, $filled: false) {
+  content: '';
+  flex: none;
+  width: $size;
+  height: $size;
+  transform: rotate(45deg);
+  @if $filled {
+    background: var(--acc);
+  } @else {
+    border: 1px solid var(--acc);
+  }
+}

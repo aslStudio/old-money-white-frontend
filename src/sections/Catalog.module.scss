@@ -1,0 +1,59 @@
+.section {
+  position: relative;
+  background: var(--bg2);
+  padding: 170px 0 120px;
+
+  @include mobile {
+    padding: 110px 0 70px;
+  }
+}
+
+.orn {
+  position: absolute;
+  left: 50%;
+  top: 50px;
+  transform: translateX(-50%);
+
+  @include mobile {
+    top: 30px;
+  }
+}
+
+.inner {
+  @include container;
+}
+
+.head {
+  text-align: center;
+  margin-bottom: 56px;
+
+  @include mobile {
+    margin-bottom: 30px;
+  }
+}
+
+.title {
+  font-size: 68px !important;
+
+  @include mobile {
+    font-size: 40px !important;
+  }
+}
+
+// На мобильной главной — 4 карточки, как в макете
+.limitMobile {
+  @include mobile {
+    > div > div:nth-child(n + 5) {
+      display: none;
+    }
+  }
+}
+
+.more {
+  text-align: center;
+  margin-top: 56px;
+
+  @include mobile {
+    margin-top: 36px;
+  }
+}

@@ -1,0 +1,56 @@
+.orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  width: 640px;
+  max-width: 100%;
+  margin-inline: auto;
+
+  @include mobile {
+    width: 300px;
+  }
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--acc));
+  transform-origin: right;
+
+  &:last-child {
+    background: linear-gradient(270deg, transparent, var(--acc));
+    transform-origin: left;
+  }
+}
+
+.medal {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--acc);
+  display: grid;
+  place-items: center;
+  background: inherit;
+
+  img {
+    width: 40px;
+    border-radius: 50%;
+    opacity: 0.9;
+    filter: grayscale(1) sepia(0.5);
+  }
+
+  @include mobile {
+    width: 56px;
+    height: 56px;
+
+    img {
+      width: 30px;
+    }
+  }
+}
+
+.small {
+  width: 420px;
+}

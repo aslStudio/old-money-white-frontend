@@ -1,0 +1,335 @@
+.hero {
+  position: relative;
+  height: clamp(720px, 62.5vw, 900px);
+
+  @include mobile {
+    height: auto;
+    padding: 0 16px 40px;
+  }
+}
+
+// ---------- фото справа ----------
+.media {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44.45vw;
+  height: 100%;
+  z-index: 3;
+
+  @include mobile {
+    position: relative;
+    width: auto;
+    height: 460px;
+    margin: 0 -16px;
+  }
+}
+
+.frame {
+  position: absolute;
+  inset: 26px;
+  border: 1px solid rgba(242, 235, 224, 0.45);
+  z-index: 2;
+  pointer-events: none;
+
+  @include mobile {
+    inset: 16px;
+  }
+}
+
+.pic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #1d150f;
+}
+
+.parallax {
+  position: absolute;
+  inset: -100px 0 0;
+}
+
+.zoom {
+  width: 100%;
+  height: 100%;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 40%;
+  animation: kenburns 22s ease-in-out infinite alternate;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.14) translate(-12px, 8px);
+  }
+}
+
+// Тёплый «свечной» блик
+.glow {
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(28% 24% at 50% 50%, rgba(255, 214, 160, 0.35), transparent 70%);
+  mix-blend-mode: soft-light;
+  animation: candle 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes candle {
+  0% {
+    transform: translate(-14%, -10%);
+  }
+  50% {
+    transform: translate(10%, 6%) scale(1.1);
+  }
+  100% {
+    transform: translate(-4%, 14%);
+  }
+}
+
+.dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+
+  i {
+    position: absolute;
+    bottom: -10px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #e9dcc4;
+    opacity: 0;
+    animation: dust 12s linear infinite;
+    animation-delay: var(--d);
+  }
+}
+
+@keyframes dust {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(var(--x), -760px);
+    opacity: 0;
+  }
+}
+
+.oval {
+  position: absolute;
+  left: -130px;
+  bottom: 110px;
+  width: 210px;
+  height: 260px;
+  border: 10px solid var(--bg);
+  overflow: hidden;
+  z-index: 4;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.2);
+  }
+
+  @media (max-width: 1200px) and (min-width: 901px) {
+    left: -90px;
+    width: 160px;
+    height: 200px;
+  }
+
+  @include mobile {
+    left: 16px;
+    bottom: -40px;
+    width: 120px;
+    height: 150px;
+    border-width: 6px;
+  }
+}
+
+.bob {
+  width: 100%;
+  height: 100%;
+  animation: bob 7s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.seal {
+  position: absolute;
+  left: -150px;
+  top: 60px;
+  z-index: 4;
+
+  @media (max-width: 1200px) and (min-width: 901px) {
+    display: none;
+  }
+
+  @include mobile {
+    left: auto;
+    right: 10px;
+    top: auto;
+    bottom: -78px;
+  }
+}
+
+// ---------- текст ----------
+.container {
+  @include container;
+  position: relative;
+  height: 100%;
+
+  @include mobile {
+    padding: 0;
+  }
+}
+
+.text {
+  position: absolute;
+  left: $gutter;
+  top: clamp(130px, 13.2vw, 190px);
+  width: min(640px, 47vw);
+  z-index: 5;
+
+  @include mobile {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin-top: 104px;
+  }
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--acc);
+  @include cap;
+
+  &::before {
+    content: '';
+    width: 44px;
+    height: 1px;
+    background: var(--acc);
+  }
+}
+
+.title {
+  @include serif(clamp(56px, 6.67vw, 96px), 500, 0.98);
+  letter-spacing: -0.015em;
+  margin: 30px 0;
+
+  em {
+    font-weight: 400;
+    color: var(--acc);
+  }
+
+  @include mobile {
+    font-size: 50px;
+    margin: 18px 0;
+  }
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+
+  > span {
+    display: block;
+  }
+}
+
+.lead {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--mut);
+  max-width: 440px;
+  margin-bottom: 40px;
+
+  @include mobile {
+    font-size: 14px;
+    margin-bottom: 26px;
+  }
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+
+  @include mobile {
+    gap: 16px;
+  }
+}
+
+.facts {
+  position: absolute;
+  left: $gutter;
+  bottom: 40px;
+  width: min(640px, 47vw);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  z-index: 5;
+
+  > div {
+    padding-top: 20px;
+  }
+
+  > div + div {
+    padding-left: 26px;
+    border-left: 1px solid var(--line);
+  }
+
+  b {
+    display: block;
+    @include serif(40px, 500, 1);
+    font-style: italic;
+    color: var(--acc);
+  }
+
+  > div > span {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--mut);
+  }
+
+  @include mobile {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin-top: 34px;
+
+    > div + div {
+      padding-left: 14px;
+    }
+
+    b {
+      font-size: 30px;
+    }
+
+    > div > span {
+      font-size: 11px;
+    }
+  }
+}

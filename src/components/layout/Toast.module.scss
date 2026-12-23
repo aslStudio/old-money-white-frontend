@@ -1,0 +1,20 @@
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 26px;
+  background: var(--dark);
+  color: #efe6d6;
+  font-size: 13px;
+  white-space: nowrap;
+  box-shadow: 0 20px 40px -20px rgba(36, 24, 15, 0.6);
+
+  &::before {
+    @include diamond(7px, true);
+    background: #cdb48e;
+  }
+}

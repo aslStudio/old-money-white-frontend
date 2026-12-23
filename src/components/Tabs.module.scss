@@ -1,0 +1,46 @@
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  color: var(--mut);
+  @include cap;
+
+  @include mobile {
+    gap: 14px;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: flex-start;
+  }
+}
+
+.tab {
+  position: relative;
+  padding-bottom: 10px;
+  transition: color 0.4s;
+  @include cap;
+  font-size: inherit;
+  letter-spacing: inherit;
+
+  @include hover {
+    color: var(--ink);
+  }
+}
+
+.on {
+  color: var(--ink);
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--acc);
+}

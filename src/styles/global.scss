@@ -1,0 +1,122 @@
+:root {
+  --bg: #f2ebe0;
+  --bg2: #e9e0d2;
+  --card: #f7f2ea;
+  --ink: #24180f;
+  --mut: #7b6b58;
+  --acc: #8a6a45;
+  --line: rgba(36, 24, 15, 0.16);
+  --bb: #24180f;
+  --bi: #f2ebe0;
+  --dark: #24180f;
+  --header-h: 103px;
+
+  @include mobile {
+    --header-h: 71px;
+  }
+}
+
+// Тёмный блок (консультация, меню) переопределяет палитру
+.theme-dark {
+  --bg: #24180f;
+  --bg2: #1d150f;
+  --card: #2c1f15;
+  --ink: #efe6d6;
+  --mut: #a8977f;
+  --acc: #cdb48e;
+  --line: rgba(239, 230, 214, 0.16);
+  --bb: #e9dcc4;
+  --bi: #24180f;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: $sans;
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+em {
+  font-style: italic;
+}
+
+::selection {
+  background: var(--acc);
+  color: var(--bi);
+}
+
+:focus-visible {
+  outline: 1px solid var(--acc);
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

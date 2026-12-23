@@ -1,0 +1,64 @@
+.field {
+  position: relative;
+  display: block;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0 14px;
+  transition: border-color 0.5s;
+
+  // Линия-акцент, вырастающая из центра при фокусе
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--acc);
+    transform: scaleX(0);
+    transition: transform 0.7s $ease;
+  }
+
+  &:focus-within::after {
+    transform: scaleX(1);
+  }
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  @include cap(10px, 0.24em, 600);
+  color: var(--acc);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  color: var(--ink);
+  resize: none;
+
+  &::placeholder {
+    color: var(--mut);
+    opacity: 0.8;
+  }
+}
+
+textarea.input {
+  height: 84px;
+}
+
+.error {
+  position: absolute;
+  right: 0;
+  top: 18px;
+  font-size: 11px;
+  color: #c27a5a;
+}
+
+.invalid {
+  border-color: #c27a5a;
+}

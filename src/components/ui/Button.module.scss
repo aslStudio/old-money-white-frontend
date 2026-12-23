@@ -1,0 +1,125 @@
+.btn {
+  position: relative;
+  height: 58px;
+  padding: 0 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--bb);
+  color: var(--bi);
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  @include cap(11px, 0.26em, 600);
+  transition: color 0.5s $ease;
+
+  // Заливка акцентом снизу при наведении
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--acc);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.6s $ease;
+    z-index: -1;
+  }
+
+  @include hover {
+    &::before {
+      transform: scaleY(1);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  @include mobile {
+    height: 52px;
+    padding: 0 22px;
+    letter-spacing: 0.16em;
+  }
+}
+
+.outline {
+  composes: btn;
+  height: 56px;
+  padding: 0 34px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+
+  &::before {
+    background: var(--ink);
+  }
+
+  @include hover {
+    color: var(--bi);
+  }
+}
+
+.full {
+  width: 100%;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  white-space: nowrap;
+  @include cap(11px, 0.26em, 600);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--acc);
+    transform-origin: right;
+    transition: transform 0.7s $ease-io;
+  }
+
+  .arrow {
+    display: inline-block;
+    transition: transform 0.5s $ease;
+  }
+
+  @include hover {
+    &::after {
+      animation: underline 0.9s $ease-io;
+    }
+    .arrow {
+      transform: translateX(5px);
+    }
+  }
+
+  @include mobile {
+    letter-spacing: 0.1em;
+  }
+}
+
+@keyframes underline {
+  0% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  45% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+  55% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
